@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordfall — letters rain, words save you</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>WORDFALL</h1>
+    <p class="tagline">Letters rain. Words save you.</p>
+  </header>
+
+  <div id="hud">
+    <div class="stat"><span class="label">SCORE</span><span id="score">0</span></div>
+    <div class="stat"><span class="label">TIME</span><span id="time">90</span></div>
+    <div class="stat"><span class="label">COMBO</span><span id="combo">x1</span></div>
+    <div class="stat"><span class="label">LEVEL</span><span id="level">1</span></div>
+    <div class="stat"><span class="label">BEST</span><span id="best">0</span></div>
+  </div>
+
+  <div id="sky">
+    <div id="rain"></div>
+    <div id="tray"></div>
+    <div id="spellbar" aria-label="current word"></div>
+    <div id="feedback" aria-live="polite"></div>
+  </div>
+
+  <div id="controls">
+    <button id="submitBtn" type="button">SUBMIT WORD &#8629;</button>
+    <button id="clearBtn" type="button">CLEAR &#9003;</button>
+    <button id="pauseBtn" type="button">PAUSE</button>
+  </div>
+
+  <p id="hint">Click letters in the tray — or just type — then press Enter to score your word. Words of 3+ letters count; 5+ letters add bonus time.</p>
+
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <h2>WORDFALL</h2>
+      <p class="twist">The twist: letters <b>fall from the sky</b> into your tray. You can't choose them — you have to make words out of whatever lands. Spell fast, or the tray overflows.</p>
+      <ol>
+        <li>Letters rain down, one at a time, into the tray.</li>
+        <li>Click tray letters — or type on your keyboard — to spell a word of 3 or more letters.</li>
+        <li>Press <b>Enter</b> (or SUBMIT WORD) to score it. Longer words score much more: <b>length &times; length &times; 10</b>, times your combo.</li>
+        <li>Chain valid words to grow your combo (up to &times;5). Words of 5+ letters add <b>+3 seconds</b>.</li>
+        <li>An invalid word breaks your combo. If the tray fills up — or the 90 seconds run out — the game is over.</li>
+      </ol>
+      <p class="controls-line">Controls: mouse / touch to tap letters &middot; keyboard to type &middot; Enter to submit &middot; Backspace to undo a letter &middot; P to pause</p>
+      <button id="startBtn" type="button">START PLAYING</button>
+      <p class="best-line">Best score: <span id="menuBest">0</span></p>
+    </div>
+  </div>
+
+  <div id="gameover" class="overlay hidden">
+    <div class="panel">
+      <h2 id="overTitle">TIME'S UP!</h2>
+      <p id="overReason"></p>
+      <p class="final-score">Score: <span id="finalScore">0</span></p>
+      <p class="final-words">Words found: <span id="finalWords">0</span> &middot; Longest word: <span id="finalLongest">—</span></p>
+      <p id="newBest" class="new-best hidden">&#9733; NEW BEST SCORE! &#9733;</p>
+      <button id="againBtn" type="button">PLAY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
